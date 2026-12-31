@@ -1,4 +1,3 @@
-# express-ts-postgres-crud
 # Express TypeScript PostgreSQL CRUD API
 
 A RESTful User CRUD API built with **Express.js**, **TypeScript**, and **PostgreSQL** (`node-postgres`).
@@ -26,3 +25,15 @@ A RESTful User CRUD API built with **Express.js**, **TypeScript**, and **Postgre
 1. **Install dependencies:**
    ```bash
    npm install
+   ```
+
+2. **Create a `.env` file** in the root directory:
+   ```env
+   PORT=5030
+   DATABASE_URL=your_postgresql_connection_string
+   ```
+
+3. **Run the server:**
+   ```bash
+   npm run dev
+   ```
