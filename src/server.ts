@@ -160,12 +160,19 @@ app.put("/api/v1/users/:id", async (req: Request, res: Response) => {
     );
 
     console.log(result);
-
-    res.status(200).json({
-      success: true,
-      message: "The users details updated successfully!",
-      data: result.rows[0],
-    });
+    if (result.rowCount === 1) {
+      res.status(200).json({
+        success: true,
+        message: "The users details updated successfully!",
+        data: result.rows[0],
+      });
+    } else if (result.rowCount === 0) {
+      res.status(400).json({
+        success: false,
+        message: "User not found!",
+        data: result.rows[0],
+      });
+    }
   } catch (error: any) {
     res.status(500).json({
       success: false,
